@@ -10,9 +10,8 @@ const app = express();
 
 
 //Middleware
-app.use(cors({
-    origin: process.env.CLIENT_URL
-}));
+const allowedOrigins = (process.env.CLIENT_URL || "").split(",");
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 //Routes
